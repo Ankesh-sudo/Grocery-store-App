@@ -1,0 +1,282 @@
+[
+    {
+        "id": 1,
+        "name": "Apple (1 kg)",
+        "price": 150.0,
+        "quantity": 92,
+        "category": "Fruits",
+        "image_url": "/images/apple.png"
+    },
+    {
+        "id": 2,
+        "name": "Atta (1 kg)",
+        "price": 52.0,
+        "quantity": 140,
+        "category": "Pantry",
+        "image_url": "/images/atta.webp"
+    },
+    {
+        "id": 3,
+        "name": "Banana (1 Dozen)",
+        "price": 70.0,
+        "quantity": 193,
+        "category": "Fruits",
+        "image_url": "/images/banana.jpeg"
+    },
+    {
+        "id": 4,
+        "name": "Bread Loaf",
+        "price": 40.0,
+        "quantity": 76,
+        "category": "Bakery",
+        "image_url": "/images/bread.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Butter (100g)",
+        "price": 55.0,
+        "quantity": 97,
+        "category": "Dairy",
+        "image_url": "/images/butter.jpeg"
+    },
+    {
+        "id": 6,
+        "name": "Cheese Slices",
+        "price": 120.0,
+        "quantity": 59,
+        "category": "Dairy",
+        "image_url": "/images/cheese.webp"
+    },
+    {
+        "id": 7,
+        "name": "Chicken (1 kg)",
+        "price": 350.0,
+        "quantity": 39,
+        "category": "Meat",
+        "image_url": "/images/chicken.jpeg"
+    },
+    {
+        "id": 8,
+        "name": "Floor Cleaner (1L)",
+        "price": 99.0,
+        "quantity": 69,
+        "category": "Household",
+        "image_url": "/images/cleaner.png"
+    },
+    {
+        "id": 9,
+        "name": "Detergent (1 kg)",
+        "price": 180.0,
+        "quantity": 63,
+        "category": "Household",
+        "image_url": "/images/detergent.jpg"
+    },
+    {
+        "id": 10,
+        "name": "Fish (1 kg)",
+        "price": 450.0,
+        "quantity": 24,
+        "category": "Meat",
+        "image_url": "/images/fish.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Frozen Fries (500g)",
+        "price": 110.0,
+        "quantity": 50,
+        "category": "Frozen",
+        "image_url": "/images/fries.jpg"
+    },
+    {
+        "id": 12,
+        "name": "Frozen Meal",
+        "price": 250.0,
+        "quantity": 40,
+        "category": "Frozen",
+        "image_url": "/images/frozenmeals.jpeg"
+    },
+    {
+        "id": 13,
+        "name": "Ghee (500g)",
+        "price": 280.0,
+        "quantity": 60,
+        "category": "Dairy",
+        "image_url": "/images/ghee.webp"
+    },
+    {
+        "id": 14,
+        "name": "Grapes (500g)",
+        "price": 80.0,
+        "quantity": 100,
+        "category": "Fruits",
+        "image_url": "/images/grapes.jpg"
+    },
+    {
+        "id": 15,
+        "name": "Ice Cream (1L)",
+        "price": 200.0,
+        "quantity": 50,
+        "category": "Frozen",
+        "image_url": "/images/icecream.webp"
+    },
+    {
+        "id": 16,
+        "name": "Lentils (Dal) (1 kg)",
+        "price": 140.0,
+        "quantity": 120,
+        "category": "Pantry",
+        "image_url": "/images/lentisDal.jpeg"
+    },
+    {
+        "id": 17,
+        "name": "Mangoes (1 kg)",
+        "price": 120.0,
+        "quantity": 90,
+        "category": "Fruits",
+        "image_url": "/images/mangoes.jpeg"
+    },
+    {
+        "id": 18,
+        "name": "Milk (1L)",
+        "price": 60.0,
+        "quantity": 98,
+        "category": "Dairy",
+        "image_url": "/images/milk.webp"
+    },
+    {
+        "id": 20,
+        "name": "Olive Oil (1L)",
+        "price": 800.0,
+        "quantity": 30,
+        "category": "Pantry",
+        "image_url": "/images/oliveoil.webp"
+    },
+    {
+        "id": 21,
+        "name": "Oranges (1 kg)",
+        "price": 90.0,
+        "quantity": 110,
+        "category": "Fruits",
+        "image_url": "/images/oranges.jpg"
+    },
+    {
+        "id": 22,
+        "name": "Paneer (200g)",
+        "price": 100.0,
+        "quantity": 70,
+        "category": "Dairy",
+        "image_url": "/images/paneer.jpg"
+    },
+    {
+        "id": 23,
+        "name": "Pasta (500g)",
+        "price": 75.0,
+        "quantity": 90,
+        "category": "Pantry",
+        "image_url": "/images/pasta.jpeg"
+    },
+    {
+        "id": 24,
+        "name": "Frozen Peas (500g)",
+        "price": 95.0,
+        "quantity": 80,
+        "category": "Frozen",
+        "image_url": "/images/peas.avif"
+    },
+    {
+        "id": 25,
+        "name": "Pomegranate (1 kg)",
+        "price": 160.0,
+        "quantity": 75,
+        "category": "Fruits",
+        "image_url": "/images/pomegranates.jpg"
+    },
+    {
+        "id": 26,
+        "name": "Prawns (500g)",
+        "price": 400.0,
+        "quantity": 30,
+        "category": "Meat",
+        "image_url": "/images/prawns.webp"
+    },
+    {
+        "id": 27,
+        "name": "Rice (1 kg)",
+        "price": 60.0,
+        "quantity": 200,
+        "category": "Pantry",
+        "image_url": "/images/rice.jpg"
+    },
+    {
+        "id": 28,
+        "name": "Salt (1 kg)",
+        "price": 25.0,
+        "quantity": 300,
+        "category": "Pantry",
+        "image_url": "/images/salt.webp"
+    },
+    {
+        "id": 29,
+        "name": "Chicken Sausages",
+        "price": 220.0,
+        "quantity": 45,
+        "category": "Meat",
+        "image_url": "/images/sausage.webp"
+    },
+    {
+        "id": 30,
+        "name": "Shampoo (250ml)",
+        "price": 190.0,
+        "quantity": 55,
+        "category": "Household",
+        "image_url": "/images/shampoo.avif"
+    },
+    {
+        "id": 31,
+        "name": "Bath Soap",
+        "price": 45.0,
+        "quantity": 150,
+        "category": "Household",
+        "image_url": "/images/soap.jpg"
+    },
+    {
+        "id": 32,
+        "name": "Mixed Spices (100g)",
+        "price": 85.0,
+        "quantity": 100,
+        "category": "Pantry",
+        "image_url": "/images/spices.jpeg"
+    },
+    {
+        "id": 33,
+        "name": "Sugar (1 kg)",
+        "price": 45.0,
+        "quantity": 250,
+        "category": "Pantry",
+        "image_url": "/images/sugar.webp"
+    },
+    {
+        "id": 34,
+        "name": "Frozen Sweet Corn (500g)",
+        "price": 90.0,
+        "quantity": 79,
+        "category": "Frozen",
+        "image_url": "/images/sweetcorn.jpg"
+    },
+    {
+        "id": 35,
+        "name": "Tissue Box",
+        "price": 70.0,
+        "quantity": 89,
+        "category": "Household",
+        "image_url": "/images/tissues.webp"
+    },
+    {
+        "id": 36,
+        "name": "Yogurt (400g)",
+        "price": 65.0,
+        "quantity": 70,
+        "category": "Dairy",
+        "image_url": "/images/yogurts.webp"
+    }
+]

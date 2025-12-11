@@ -1,0 +1,13 @@
+{
+    "orderId": "20251104_225317",
+    "username": "ankesh@123",
+    "items": [
+        {
+            "name": "Detergent (1 kg)",
+            "price": 180.0,
+            "quantity": 1
+        }
+    ],
+    "totalAmount": 180.0,
+    "date": "2025-11-04T22:53:17.079157"
+}

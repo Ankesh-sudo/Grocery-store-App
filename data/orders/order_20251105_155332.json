@@ -1,0 +1,23 @@
+{
+    "orderId": "20251105_155332",
+    "username": "ankesh@123",
+    "items": [
+        {
+            "name": "Apple (1 kg)",
+            "price": 150.0,
+            "quantity": 1
+        },
+        {
+            "name": "Atta (1 kg)",
+            "price": 52.0,
+            "quantity": 1
+        },
+        {
+            "name": "Banana (1 Dozen)",
+            "price": 70.0,
+            "quantity": 1
+        }
+    ],
+    "totalAmount": 272.0,
+    "date": "2025-11-05T15:53:32.764564"
+}

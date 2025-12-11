@@ -1,0 +1,23 @@
+{
+    "orderId": "20251105_153121",
+    "username": "ankesh@123",
+    "items": [
+        {
+            "name": "Bread Loaf",
+            "price": 40.0,
+            "quantity": 1
+        },
+        {
+            "name": "Butter (100g)",
+            "price": 55.0,
+            "quantity": 1
+        },
+        {
+            "name": "Banana (1 Dozen)",
+            "price": 70.0,
+            "quantity": 1
+        }
+    ],
+    "totalAmount": 165.0,
+    "date": "2025-11-05T15:31:21.373719"
+}

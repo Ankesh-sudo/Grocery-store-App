@@ -1,0 +1,17 @@
+{
+    "orderId": "20251104_192803",
+    "items": [
+        {
+            "name": "Chicken Breast (1 lb)",
+            "price": 5.99,
+            "quantity": 1
+        },
+        {
+            "name": "Bread (Loaf)",
+            "price": 2.49,
+            "quantity": 1
+        }
+    ],
+    "totalAmount": 8.48,
+    "date": "2025-11-04T19:28:03.841871"
+}

@@ -1,0 +1,13 @@
+{
+    "orderId": "20251104_223820",
+    "username": "Guest",
+    "items": [
+        {
+            "name": "Bread Loaf",
+            "price": 40.0,
+            "quantity": 2
+        }
+    ],
+    "totalAmount": 80.0,
+    "date": "2025-11-04T22:38:20.807108"
+}

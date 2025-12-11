@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup - Ankesh Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page-body">
+
+    <div class="login-container">
+        <form id="login-form" class="auth-form active">
+            <h2><i class="fa-solid fa-leaf"></i> Welcome Back!</h2>
+            <p>Log in to your account</p>
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="admin-button">Login</button>
+            <p id="login-message" class="message"></p>
+            <p class="form-toggle-link">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+        </form>
+
+        <form id="signup-form" class="auth-form">
+            <h2><i class="fa-solid fa-leaf"></i> Create Account</h2>
+            <p>Get started with your new account</p>
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-username">Username</label>
+                <input type="text" id="signup-username" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" required>
+            </div>
+            <button type="submit" class="admin-button-primary">Create Account</button>
+            <p id="signup-message" class="message"></p>
+            <p class="form-toggle-link">Already have an account? <a href="#" id="show-login">Log In</a></p>
+        </form>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

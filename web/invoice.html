@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* (CSS is unchanged) */
+        body { background-color: #fff; }
+        .invoice-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #eee;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+            font-size: 16px;
+            line-height: 24px;
+        }
+        .invoice-box table { width: 100%; line-height: inherit; text-align: left; }
+        .invoice-box table td { padding: 5px; vertical-align: top; }
+        .invoice-box table tr.top table td { padding-bottom: 20px; }
+        .invoice-box table tr.heading td { background: #eee; border-bottom: 1px solid #ddd; font-weight: bold; }
+        .invoice-box table tr.item td { border-bottom: 1px solid #eee; }
+        .invoice-box table tr.total td:nth-child(2) { border-top: 2px solid #eee; font-weight: bold; }
+        @media only screen and (max-width: 600px) {
+            .invoice-box table tr.top table td { width: 100%; display: block; text-align: center; }
+        }
+        @media print {
+            body, .invoice-box { border: 0; box-shadow: none; margin: 0; padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-box">
+        <table>
+            <tr class="top">
+                <td colspan="4">
+                    <table>
+                        <tr>
+                            <td>
+                                <h2>Grocery Store Inc.</h2>
+                                123 Main St<br>
+                                Anytown, USA 12345
+                            </td>
+                            <td>
+                                <strong>Invoice #:</strong> <span id="invoice-id"></span><br>
+                                <strong>Date:</strong> <span id="invoice-date"></span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr class="heading">
+                <td>Item</td>
+                <td style="text-align: right;">Price</td>
+                <td style="text-align: center;">Quantity</td>
+                <td style="text-align: right;">Total</td>
+            </tr>
+            <tbody id="invoice-items">
+                </tbody>
+            <tr class="total">
+                <td colspan="3"></td>
+                <td style="text-align: right;"><strong>Total: ₹<span id="invoice-total"></span></strong></td>
+            </tr>
+        </table>
+    </div>
+    <div class="container no-print" style="text-align: center; margin-top: 20px;">
+        <button onclick="window.print()">Print Invoice</button>
+        <a href="/">Back to Store</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderData = JSON.parse(localStorage.getItem('lastOrder'));
+            
+            if (orderData) {
+                document.getElementById('invoice-id').textContent = orderData.orderId;
+                document.getElementById('invoice-date').textContent = new Date(orderData.date).toLocaleDateString();
+                document.getElementById('invoice-total').textContent = orderData.totalAmount.toFixed(2);
+                
+                const itemsTbody = document.getElementById('invoice-items');
+                orderData.items.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.classList.add('item');
+                    // THESE LINES ARE CHANGED
+                    row.innerHTML = `
+                        <td>${item.name}</td>
+                        <td style="text-align: right;">₹${item.price.toFixed(2)}</td>
+                        <td style="text-align: center;">${item.quantity}</td>
+                        <td style="text-align: right;">₹${(item.price * item.quantity).toFixed(2)}</td>
+                    `;
+                    itemsTbody.appendChild(row);
+                });
+            } else {
+                document.querySelector('.invoice-box').innerHTML = '<h2>No order data found.</h2>';
+            }
+        });
+    </script>
+</body>
+</html>

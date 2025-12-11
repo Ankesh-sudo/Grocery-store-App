@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankesh's Grocery Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <nav class="main-nav">
+            <div class="nav-header">
+                <h2><i class="fa-solid fa-leaf"></i> Ankesh Store</h2>
+                <p id="welcome-message">Loading user...</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link active">
+                        <i class="fa-solid fa-table-cells-large"></i> Dashboard
+                    </a>
+                <!-- </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-tags"></i> Categories
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-heart"></i> Favourites
+                    </a>
+                </li> -->
+                <li class_name="nav-item">
+                    <a href="/my-orders" class="nav-link"> <i class="fa-solid fa-receipt"></i> Orders
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-footer">
+                <a href="#" class="nav-link" id="logout-link">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                </a>
+            </div>
+        </nav>
+
+        <main class="content-area">
+            <header class="content-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-bar" placeholder="Search by name...">
+                </div>
+            </header>
+
+            <section class="products-section">
+                <div class="section-header">
+                    <h2>Products</h2>
+                    
+                    <div id="category-chips" class="category-chips-container">
+                        </div>
+                </div>
+
+                <div id="item-list" class="product-grid-new">
+                    </div>
+            </section>
+
+        </main>
+
+        <aside class="cart-sidebar">
+            <h2>Your Cart</h2>
+            
+            <div id="cart-items">
+                <p>Your cart is empty.</p>
+            </div>
+            
+            <div class="cart-footer">
+                <hr class="cart-divider">
+                <h3 id="cart-total">Total: <span>₹0.00</span></h3>
+                <button id="checkout-btn" class="checkout-btn-full">Checkout</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+/* ---
+  NEW UI STYLE - Inspired by Siki Shop
+--- */
+
+/* --- 1. Root Variables (Colors) --- */
+:root {
+    --color-bg-light: #F0F5F0; /* Light green background */
+    --color-bg-white: #FFFFFF;
+    --color-primary-green: #3D9970; /* Main green */
+    --color-text-dark: #222222;
+    --color-text-light: #666666;
+    --color-border: #EAEAEA;
+    --color-accent-pink: #FF6B6B;
+    --color-accent-orange: #FF8E53;
+    
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+    --border-radius-main: 20px;
+    --border-radius-small: 12px;
+}
+
+/* --- 2. Global Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    /* This is the clean, light green background from the design */
+    background-color: var(--color-bg-light); 
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+/* Hide the old header, we don't use it anymore */
+header {
+    display: none;
+}
+
+/* --- 3. App Layout (The 3 Columns) --- */
+.app-layout {
+    display: grid;
+    /* 3 columns: Navigation | Main Content | Cart */
+    grid-template-columns: 260px 1fr 340px; 
+    gap: 20px;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* --- 4. Left Navigation --- */
+.main-nav {
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius-main);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-light);
+}
+.main-nav .nav-header {
+    padding: 10px;
+    margin-bottom: 20px;
+}
+.main-nav .nav-header h2 {
+    margin: 0;
+    color: var(--color-primary-green);
+    font-size: 1.5rem;
+}
+.main-nav .nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Pushes footer down */
+}
+.main-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-weight: 500;
+    border-radius: var(--border-radius-small);
+    transition: all 0.2s ease;
+}
+.main-nav .nav-link i {
+    font-size: 1.1rem;
+    width: 20px; /* Aligns text */
+}
+.main-nav .nav-link:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-primary-green);
+}
+.main-nav .nav-link.active {
+    background-color: var(--color-primary-green);
+    color: var(--color-bg-white);
+}
+.main-nav .nav-footer {
+    margin-top: auto; /* Sticks to bottom */
+}
+.main-nav .nav-footer .nav-link:hover {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* --- 5. Main Content Area --- */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 40px); /* Full height minus padding */
+    overflow-y: auto; /* Makes content scroll */
+}
+/* Hide scrollbar */
+.content-area::-webkit-scrollbar { display: none; }
+
+.content-header {
+    padding: 10px;
+}
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-bg-white);
+    border-radius: 50px; /* Pill shape */
+    padding: 10px 20px;
+    box-shadow: var(--shadow-light);
+}
+.search-bar i {
+    color: var(--color-text-light);
+}
+.search-bar input[type="text"] {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1rem;
+    background: transparent;
+}
+
+/* --- 6. Products Section --- */
+.products-section {
+    padding: 10px;
+    flex-grow: 1;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.section-header h2 {
+    margin: 0;
+}
+.filters select {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-white);
+    padding: 8px 12px;
+    border-radius: var(--border-radius-small);
+    font-size: 0.9rem;
+}
+.product-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* --- Add this at the end of Section 6 --- */
+
+.category-chips-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto; /* Makes it scroll horizontally */
+    padding: 5px 0 10px 0;
+    /* Hide scrollbar for a cleaner look */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.category-chips-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.category-chip {
+    flex-shrink: 0; /* Prevents chips from shrinking */
+    background-color: var(--color-bg-white);
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-border);
+    border-radius: 50px; /* Pill shape */
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.category-chip:hover {
+    background-color: var(--color-bg-light);
+    border-color: var(--color-primary-green);
+}
+.category-chip.active {
+    background-color: var(--color-primary-green);
+    color: var(--color-bg-white);
+    border-color: var(--color-primary-green);
+}
+
+/* --- 7. NEW Product Card --- */ 
+/* (This line should already be in your file) */
+
+/* --- 7. NEW Product Card --- */
+.item-card {
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--shadow-light);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; /* For the add button */
+}
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+.item-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain; /* 'contain' fits the whole image */
+    margin-bottom: 10px;
+}
+.item-card h3 {
+    font-size: 1.1rem;
+    margin: 0 0 5px 0;
+    color: var(--color-text-dark);
+}
+.item-card .category {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin: 0 0 10px 0;
+}
+.item-card .stock {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+}
+.item-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* Pushes to bottom */
+}
+.item-card .price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-text-dark);
+}
+.item-card .add-to-cart-btn {
+    background-color: var(--color-primary-green);
+    color: var(--color-bg-white);
+    border: none;
+    border-radius: 50%; /* Circle */
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.item-card .add-to-cart-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(61, 153, 112, 0.5);
+}
+
+/* --- 8. Right Cart Sidebar --- */
+.cart-sidebar {
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius-main);
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 90px); /* Full height minus padding */
+}
+.cart-sidebar h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+#cart-items {
+    flex-grow: 1; /* Fills space */
+    overflow-y: auto; /* Makes cart items scrollable */
+}
+/* Cart item styling */
+#cart-items .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+#cart-items .cart-item-info strong { font-size: 1rem; }
+#cart-items .cart-item-info span { font-size: 0.9rem; color: var(--color-text-light); }
+#cart-items .remove-from-cart-btn {
+    background: none;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+#cart-items .remove-from-cart-btn:hover {
+    background: #ff4d4d;
+    color: white;
+}
+/* Cart footer */
+.cart-footer {
+    margin-top: auto; /* Sticks to bottom */
+}
+.cart-divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 15px 0;
+}
+#cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.checkout-btn-full {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius-small);
+    color: white;
+    cursor: pointer;
+    /* The gradient from your inspiration */
+    background: linear-gradient(90deg, var(--color-accent-pink) 0%, var(--color-accent-orange) 100%);
+    transition: all 0.3s;
+}
+.checkout-btn-full:hover {
+    opacity: 0.9;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+/* ---
+  9. NEW Admin Page Styles (for admin.html)
+  (This replaces the old admin styles)
+--- */
+
+/* --- Admin Body & Header --- */
+body.admin-page,
+body.orders-page {
+    background-color: var(--color-bg-light); /* Use main app background */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: var(--color-primary-green);
+    color: var(--color-bg-white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-medium);
+}
+.admin-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.admin-nav-link {
+    color: var(--color-bg-white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-small);
+    transition: background-color 0.2s;
+}
+.admin-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Admin Layout --- */
+.admin-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.admin-box {
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius-main);
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 25px;
+}
+
+.admin-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+.admin-content-header h2 {
+    margin: 0;
+}
+
+/* --- Admin Forms & Inputs --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--color-text-light);
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-small);
+    box-sizing: border-box; 
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-primary-green);
+    box-shadow: 0 0 0 3px rgba(61, 153, 112, 0.2);
+}
+
+/* --- Admin Buttons --- */
+.admin-button,
+.admin-button-primary,
+.admin-button-secondary,
+.admin-button-logout {
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.admin-button,
+.admin-button-primary {
+    background-color: var(--color-primary-green);
+    color: var(--color-bg-white);
+}
+.admin-button:hover,
+.admin-button-primary:hover {
+    background-color: #317a59;
+}
+.admin-button-secondary {
+    background-color: var(--color-text-light);
+    color: var(--color-bg-white);
+}
+.admin-button-secondary:hover {
+    background-color: #555;
+}
+.admin-button-logout {
+    background-color: var(--color-accent-pink);
+    color: var(--color-bg-white);
+}
+.admin-button-logout:hover {
+    background-color: #e65a5a;
+}
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Admin Table --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+thead th {
+    background-color: #f9f9f9;
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+tbody tr:hover {
+    background-color: #fcfcfc;
+}
+td .btn-edit,
+td .btn-delete {
+    color: var(--color-bg-white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-right: 5px;
+}
+td .btn-edit {
+    background-color: var(--color-accent-orange);
+}
+td .btn-edit:hover {
+    background-color: #e67e4e;
+}
+td .btn-delete {
+    background-color: var(--color-accent-pink);
+}
+td .btn-delete:hover {
+    background-color: #e65a5a;
+}
+
+/* --- Admin Messages --- */
+.message { 
+    padding: 10px; 
+    border-radius: var(--border-radius-small); 
+    margin-top: 15px; 
+    display: none; 
+}
+.message.success { 
+    background-color: #e8f5e9; 
+    color: #2e7d32; 
+}
+.message.error { 
+    background-color: #ffebee; 
+    color: #c62828; 
+}
+
+/* --- Admin Responsive --- */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 1rem;
+    }
+    .admin-container {
+        padding: 10px;
+    }
+    .admin-box {
+        padding: 15px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr; /* Stack inputs on mobile */
+    }
+}
+
+/* ---
+  10. NEW Customer Login Page Styles (for login.html)
+--- */
+
+body.login-page-body {
+    background-color: var(--color-bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    max-width: 400px;
+    width: 100%;
+    margin: 20px;
+}
+
+.auth-form {
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius-main);
+    padding: 30px;
+    box-shadow: var(--shadow-medium);
+    display: none; /* Hidden by default */
+}
+.auth-form.active {
+    display: block; /* This is what auth.js toggles */
+}
+.auth-form h2 {
+    text-align: center;
+    margin-top: 0;
+    color: var(--color-primary-green);
+}
+.auth-form p {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+}
+.auth-form .form-toggle-link {
+    font-size: 0.9rem;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+.auth-form .form-toggle-link a {
+    color: var(--color-primary-green);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+
+/* ---
+  11. NEW Styles for Store Page (index.html)
+--- */
+.main-nav .nav-header p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    padding: 10px;
+    background: var(--color-bg-light);
+    border-radius: var(--border-radius-small);
+    text-align: center;
+}
+.main-nav .nav-header p a {
+    color: var(--color-primary-green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* ---
+  12. NEW Styles for Admin Order Table
+--- */
+#orders-section table {
+    margin-top: 0;
+}
+#orders-section td:first-child,
+#orders-section th:first-child {
+    width: 120px;
+}
+#orders-section td:last-child,
+#orders-section th:last-child {
+    min-width: 200px;
+}

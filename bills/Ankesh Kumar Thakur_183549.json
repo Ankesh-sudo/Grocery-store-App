@@ -1,0 +1,14 @@
+{
+    "customer": "Ankesh Kumar Thakur",
+    "items": [
+        {
+            "id": "1",
+            "name": "Maggie",
+            "price": 10.0,
+            "qty": 50,
+            "amount": 500.0
+        }
+    ],
+    "total": 500.0,
+    "date": "2025-11-04 18:35:49"
+}
